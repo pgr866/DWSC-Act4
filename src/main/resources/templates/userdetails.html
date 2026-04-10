@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Perfil de Usuario</title>
+<link rel="stylesheet" type="text/css" th:href="@{/style.css}" />
+</head>
+<body>
+	<div class="user-card">
+		<div class="card-header">
+			<h2 th:text="${user.name} + ' ' + ${user.surnames}">Nombre
+				Apellido</h2>
+			<span class="username-tag" th:text="'@' + ${user.username}">@usuario</span>
+		</div>
+		<div class="card-body">
+			<p>
+				<strong>DNI:</strong> <span th:text="${user.dni}">00000000X</span>
+			</p>
+			<p>
+				<strong>Edad:</strong> <span th:text="${user.age} + ' años'">00</span>
+			</p>
+		</div>
+		<div class="card-footer">
+			<a href="/users/table">« Volver a la lista</a>
+		</div>
+	</div>
+</body>
+</html>
